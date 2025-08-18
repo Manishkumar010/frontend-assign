@@ -93,7 +93,7 @@ const ProductDetails = ({
         {/* Add to Cart Button */}
         <button
           onClick={onAddToCart}
-          className="w-full py-4 bg-blue-600 text-white text-xl font-bold rounded-lg shadow-lg hover:bg-blue-700 transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-400"
+          className="w-full py-4 bg-blue-600 text-white text-xl font-bold rounded-lg shadow-lg hover:bg-blue-700 transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-400 cursor-pointer"
           aria-label="Add selected product to cart"
         >
           Add to Cart

@@ -5,12 +5,14 @@ import Link from 'next/link';
 import { CartContext } from '@/context/CartContext';
 
 const Header = () => {
-  const { cartItems, loading } = useContext(CartContext);
+  const { cartCount, loading } = useContext(CartContext);
+  const [mounted, setMounted] = useState(false);
 
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
-  if (loading) return null;
-
-  const totalCount = cartItems.reduce((sum, item) => sum + (item.quantity || 0), 0);
+  if (loading || !mounted) return null;
 
   return (
     <header className="bg-white shadow-md py-4 px-6 flex justify-between items-center rounded-lg m-4">
@@ -48,10 +50,11 @@ const Header = () => {
                   d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
                 />
               </svg>
-              {totalCount > 0 && (
-                <span suppressHydrationWarning
-                 className="absolute -top-1 -right-2 bg-red-500 text-white rounded-full px-2 text-xs">
-                  {totalCount}
+              {cartCount > 0 && (
+                <span
+                  className="absolute -top-1 -right-2 bg-red-500 text-white rounded-full px-2 text-xs"
+                >
+                  {cartCount}
                 </span>
               )}
             </Link>
