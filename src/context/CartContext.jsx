@@ -7,6 +7,7 @@ export const CartContext = createContext();
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
 
+  // i am take a itme from a local storage and store in state
   useEffect(() => {
     try {
       const stored = localStorage.getItem('cart');
@@ -57,17 +58,12 @@ export const CartProvider = ({ children }) => {
 };
 
 
-  const removeFromCart = (itemId) => {
-    setCartItems((prev) => prev.filter((item) => item.id !== itemId));
-  };
-
-  const clearCart = () => setCartItems([]);
-
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  console.log("cart count",cartCount)
 
   return (
     <CartContext.Provider
-      value={{ cartItems, cartCount, addToCart, removeFromCart, clearCart }}
+      value={{ cartItems, cartCount, addToCart}}
     >
       {children}
     </CartContext.Provider>

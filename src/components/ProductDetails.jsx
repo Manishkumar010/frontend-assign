@@ -1,6 +1,7 @@
 // components/ProductDetails.js
 import React from 'react';
 import Image from 'next/image';
+import Header from './Header';
 
 const ProductDetails = ({
   product,
@@ -19,6 +20,8 @@ const ProductDetails = ({
   console.log('Product imageUrl:', product.imageUrl);
 
   return (
+    <>
+   <Header/>
     <div className="flex flex-col md:flex-row gap-8">
       {/* Product Image */}
       <div className="md:w-1/2 flex justify-center items-center bg-gray-100 rounded-lg overflow-hidden shadow-md">
@@ -100,6 +103,7 @@ const ProductDetails = ({
         </button>
       </div>
     </div>
+     </>
   );
 };
 

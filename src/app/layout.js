@@ -1,6 +1,6 @@
 // app/layout.js
 import './globals.css';
-import Header from '../components/Header';
+// import Header from '../components/Header';
 import { CartProvider } from '../context/CartContext';
 
 export const metadata = {
@@ -14,7 +14,7 @@ export default function RootLayout({ children }) {
       <body>
         <CartProvider>
           <div className="min-h-screen flex flex-col">
-            <Header />
+            {/* <Header /> */}
             <main className="flex-grow container mx-auto px-4 py-8">
               {children}
             </main>
